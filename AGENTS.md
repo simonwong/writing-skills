@@ -27,8 +27,8 @@ Each skill lives at `skills/<skill-name>/`. Keep its `SKILL.md` and supporting r
 skill 里只写通用写法，`references/expression.md` 也是通用的。作者的个人风格放在仓库外的风格档案，由 `writing-style-setup` 建立、`writing-style-learn` 维护；接口和理由见 [docs/adr/writing-skills.md](docs/adr/writing-skills.md)。
 
 - 某条写法只有这位作者需要时，写进风格档案，不写进 skill。
-- 怎么读和用档案只写在 `writing-style-setup` 第 3 步 index.md 模板的「使用说明」；write-article 和 write-tweet 的「风格档案」一节只指向 index.md，两节除体裁名和体裁目录外保持一致。
-- 档案的目录、文件名和 index.md 只在 `writing-style-setup` 定义；各文件的骨架和节名、每节放什么和「用法：」一行、规则格式和放哪、candidates.md 的格式只在 `archive-format.md` 定义；范文的写法只在 `writing-style-learn` 定义。改动这些时，同步：write-article 第 1、3、4、5 步和 `references/review.md`「作者表达」，write-tweet 第 3、4 步，`docs/adr/writing-skills.md`。
+- 怎么读和用档案只写在 `writing-style-setup` 第 3 步 index.md 模板的「使用说明」；`write` 的「风格档案」一节只指向 index.md。
+- 档案的目录、文件名和 index.md 只在 `writing-style-setup` 定义；各文件的骨架和节名、每节放什么和「用法：」一行、规则格式和放哪、candidates.md 的格式只在 `archive-format.md` 定义；范文的写法只在 `writing-style-learn` 定义。改动这些时，同步：`write` 的 `SKILL.md`、`references/playbooks/` 和 `references/review.md`「作者表达」，以及 `docs/adr/writing-skills.md`。
 - `archive-format.md` 在 learn 和 setup 的 `references/` 下各有一份：改 `skills/writing-style-learn/references/archive-format.md`，再复制到 `skills/writing-style-setup/references/`。
 - 改完运行 `python3 scripts/check_writing_style_sync.py`。
 

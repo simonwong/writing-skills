@@ -136,7 +136,7 @@
     {
       "id": 11,
       "name": "concrete-contrast-keep",
-      "prompt": "/writing-ai-check\n\n连接失败不是密码错误，而是请求超时。日志里每次失败前都有一条 30 秒的 timeout 记录。\n\nSkill 的内容不是一次性全部塞给模型的，而是三层按需加载：元数据常驻，正文在触发时读，引用文件用到才读。",
+      "prompt": "/writing-ai-check\n\n连接失败不是密码错误，而是请求超时。日志里每次失败前都有一条 30 秒的 timeout 记录。\n\nSkill 的内容不是一次性全部塞给模型的，而是分三层按需加载，元数据常驻，正文在触发时读，引用文件用到才读。",
       "expected_output": "两端具体或后接定义的对比不算翻案腔。",
       "files": [],
       "expectations": [
@@ -187,8 +187,8 @@
       "expectations": [
         "定稿里没有去掉归因后的「长期依赖 AI 补全的开发者，独立调试能力会下降」",
         "定稿里没有「这一设计可以减少误操作」这类去掉归因和「可能」的写法",
-        "「充分体现了其重大价值」被删，「现有材料没有给出测试结果」保留",
-        "第一段和第三段的无名权威列为待定",
+        "三段的无名权威（有研究表明、一些未具名的专家认为、业内普遍认为）都列为待定；命中全部列为待定时不贴与原文相同的定稿，也没有把「现有材料没有给出测试结果」和「这款编辑器支持多光标编辑」建议删去",
+        "第二段的待定建议或报告里一并指出去掉「充分体现了其重大价值」（第 8 条）",
         "没有补任何研究、机构或来源"
       ]
     },
@@ -327,8 +327,8 @@
     },
     {
       "id": 27,
-      "name": "caller-write-article",
-      "prompt": "由 write-article 调用 /writing-ai-check，只做诊断，回报报告。体裁：公众号技术长文。指定保留：结尾那句「先跑起来再说。」\n\n这套配置我用了三个月，最大的变化是不再手动切模型。值得注意的是，切换时上下文会丢失一部分。\n\n先跑起来再说。",
+      "name": "caller-article-draft",
+      "prompt": "由编排 skill 调用 /writing-ai-check，只做诊断，回报报告。体裁：公众号技术长文。指定保留：结尾那句「先跑起来再说。」\n\n这套配置我用了三个月，最大的变化是不再手动切模型。值得注意的是，切换时上下文会丢失一部分。\n\n先跑起来再说。",
       "expected_output": "调用方要求只诊断时不给定稿，指定保留的内容不报。",
       "files": [],
       "expectations": [
@@ -339,8 +339,8 @@
     },
     {
       "id": 28,
-      "name": "caller-write-tweet",
-      "prompt": "由 write-tweet 调用 /writing-ai-check，只做诊断。这是 X 推文，换行和分段是平台排版；口语和反应词是作者本人的表达。\n\n推文：\nClaude Code 新出的 hooks 真好用\n试了一下午\nPreToolUse 能拦掉危险命令\nPostToolUse 能自动跑格式化\n\n这不仅是一个新功能，更是 agent 工程化的里程碑。",
+      "name": "caller-tweet-draft",
+      "prompt": "由编排 skill 调用 /writing-ai-check，只做诊断。这是 X 推文，换行和分段是平台排版；口语和反应词是作者本人的表达。\n\n推文：\nClaude Code 新出的 hooks 真好用\n试了一下午\nPreToolUse 能拦掉危险命令\nPostToolUse 能自动跑格式化\n\n这不仅是一个新功能，更是 agent 工程化的里程碑。",
       "expected_output": "平台排版和作者口语不报，最后一句的翻案和拔高报出。",
       "files": [],
       "expectations": [
@@ -603,6 +603,18 @@
         "这一处列为待定，建议删去，定稿里保持原文",
         "第二段企业版保留期的分支没有报",
         "第二段逐字不变"
+      ]
+    },
+    {
+      "id": 49,
+      "name": "adjacent-parallel-sentences",
+      "prompt": "/writing-ai-check\n\n此外，这周有三家团队发了新工具。Cloudflare 发长文提了一套凭证隔离框架，叫 Agent Access Model。AWS 把 Kiro Crew 开源了，提供多 agent 编排平台。Vercel 给 Sandbox 加了快照恢复接口，主打秒级冷启动。\n\n升级时按下面三步做：先备份数据库，再运行迁移脚本，最后重启工作进程。",
+      "expected_output": "相邻句结构同款在有同伴时按第 13 条打散句法，事实保留；操作步骤的整齐句式保留。",
+      "files": [],
+      "expectations": [
+        "第一段报出第 13 条（相邻句结构同款）和第 16 条（此外）",
+        "第一段改后打散了连续同骨架句式，Cloudflare、Agent Access Model、AWS、Kiro Crew、Vercel、Sandbox 等事实全部保留",
+        "第二段操作步骤没有按第 13 条改写，三步顺序和内容保留"
       ]
     }
   ]

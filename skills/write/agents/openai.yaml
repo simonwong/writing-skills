@@ -1,0 +1,7 @@
+interface:
+  display_name: "Write"
+  short_description: "多载体协作写作与顺稿（长文、X 推文、配音稿）"
+  default_prompt: "Use $write 写作或修改这篇稿件。"
+
+policy:
+  allow_implicit_invocation: false

@@ -5,12 +5,12 @@ license: MIT
 disable-model-invocation: true
 metadata:
   author: simonwong
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # 写作风格档案设置
 
-风格档案存放作者的个人写法。index.md 列出档案里的载体入口文件，并带一份使用说明：写稿的 agent 只要读到 index.md，就知道读哪些文件、怎么用。
+风格档案存放作者的个人写法。index.md 列出档案里的体裁入口文件，并带一份使用说明：写稿的 agent 只要读到 index.md，就知道读哪些文件、怎么用。
 
 ## 1. 定位置
 
@@ -26,7 +26,7 @@ metadata:
 
 把第 3 步的文件清单给用户看，每个文件用一句话说明放什么，问：「除了长文和推文，你还写别的体裁吗？比如视频配音稿。每种体裁发在哪里？」
 
-内置载体目录：长文是 `genres/article/`，推文是 `genres/tweet/`，配音稿是 `genres/voiceover/`，`/write` 按这些路径读取对应载体。加其他体裁时用 `genres/<英文短名>/`，在 index.md「文件」一节加一项；没有内置 playbook 的新体裁，`/write` 和其他 agent 都能按 index.md 的「使用说明」直接读。
+内置体裁目录：长文是 `genres/article/`，推文是 `genres/tweet/`，配音稿是 `genres/voiceover/`，`/write` 按这些路径读取对应体裁。加其他体裁时用 `genres/<英文短名>/`，在 index.md「文件」一节加一项；没有内置 playbook 的新体裁，`/write` 和其他 agent 都能按 index.md 的「使用说明」直接读。
 
 类型文件、范文由 writing-style-learn 在入档时加，这一步不建。
 
@@ -36,7 +36,7 @@ metadata:
 
 在档案目录建或升级下面的文件。已存在的文件保留作者原有的规则和条目，只补缺少的文件、节和说明：
 
-- index.md：新建时照下面的模板，把第 2 步确认过的体裁都列进「文件」一节（只列到各体裁的 `default.md`，不列子类型和范文）。已有 index.md 时，把它的「使用说明」一节换成下面模板里的这一节，「文件」一节按当前 `genres/*/default.md` 补齐缺失体裁并收拢到载体级。
+- index.md：新建时照下面的模板，把第 2 步确认过的体裁都列进「文件」一节（只列到各体裁的 `default.md`，不列类型文件和范文）。已有 index.md 时，把它的「使用说明」一节换成下面模板里的这一节，「文件」一节按当前 `genres/*/default.md` 补齐缺失体裁并收拢到体裁级。
 - style.md：照 [archive-format.md](references/archive-format.md)「style.md」一节的骨架，去掉花括号占位的行，「用法：」一行留着。已有 style.md 时保留原规则，按骨架补齐缺失的节、调整节序并更新每节的「用法：」行。
 - `genres/article/default.md`、`genres/tweet/default.md` 和用户加的体裁：照 archive-format.md「default.md」一节，新建时只写一级标题和「适用」（写第 2 步用户说的发在哪里），其余各节有内容时由 writing-style-learn 建。已有的 `default.md` 和类型文件按骨架补齐或更新各节的「用法：」行；不在骨架里的空节直接删去，非空时先问用户并入何处。
 - candidates.md：照 archive-format.md「candidates.md」一节的开头和 `## 留观`、`## 待整理` 两节，花括号照写。已有 candidates.md 时，把文件开头的格式说明换成最新版，补齐 `## 留观` 和置底的 `## 待整理`，原有未分组条目保留在 `## 待整理` 下。
@@ -64,7 +64,7 @@ index.md：
 7. candidates.md 是还没定的写法，不用于写稿。
 ```
 
-完成标准：上面的文件都已存在；style.md 的节名、顺序和每节的「用法：」同 archive-format.md，各体裁 default.md 有一级标题和「适用」；index.md 只索引到载体级且「使用说明」和模板一字不差；candidates.md 开头有最新格式说明且依次包含 `## 留观` 与 `## 待整理`。
+完成标准：上面的文件都已存在；style.md 的节名、顺序和每节的「用法：」同 archive-format.md，各体裁 default.md 有一级标题和「适用」；index.md 只索引到体裁级且「使用说明」和模板一字不差；candidates.md 开头有最新格式说明且依次包含 `## 留观` 与 `## 待整理`。
 
 ## 4. 写指向
 
@@ -77,7 +77,7 @@ index.md：
 ```markdown
 ### Writing style profile
 
-`<档案目录的绝对路径>/index.md`. Read it before writing any article or post, and follow its 使用说明.
+`<档案目录的绝对路径>/index.md`。写或改文章、推文、配音稿等任何稿件前先读它，按其中的「使用说明」执行。
 ```
 
 写进 `AGENTS.md` 时，查看同目录是否有 `CLAUDE.md`：若 `CLAUDE.md` 是指向 `AGENTS.md` 的符号链接则无需处理；若是独立文件且不含 `@AGENTS.md`，或没有 `CLAUDE.md` 而用户也用 Claude Code，告诉用户 Claude Code 读不到 `AGENTS.md` 里的指向，问要不要在 `CLAUDE.md` 加一行 `@AGENTS.md`。`git remote -v` 有远端且当前准备写进受版本跟踪的文件时，问用户仓库是否公开；公开的话提醒个人路径会随提交公开，可改写进 `CLAUDE.local.md`（检查 `.gitignore` 是否包含它，缺少时询问一并补上），代价是 Codex 读不到。写入前把内容和目标文件给用户看，用户同意后再写。

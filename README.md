@@ -59,9 +59,9 @@ Skills 分为两种调用方式：
 | Skill | 调用方式 | 用途 |
 | --- | :---: | --- |
 | `rewrite-en2zh` | 👤 | 理解英文原意后，用自然的简体中文重新表达。 |
-| `write` | 👤 | 多载体协作写作与改稿，内置长文（`article`）、X 推文（`tweet`，支持 `short` / `long`）和视频配音稿（`voiceover`）playbook：按本次要求严格顺稿、压缩重组或分阶段协作成文。需要时另行运行 `writing-ai-check`。 |
+| `write` | 👤 | 多体裁协作写作与改稿，内置长文（`article`）、X 推文（`tweet`，支持 `short` / `long`）和视频配音稿（`voiceover`）playbook：按本次要求严格顺稿、压缩重组或分阶段协作成文。需要时另行运行 `writing-ai-check`。 |
 | `writing-ai-check` | 🤖 | 仅在用户或调用方明确点名 `writing-ai-check` 时运行。按 23 条编号痕迹逐段找出 AI 味，直接交付定稿、改动清单和统计，会删掉观点的改动留给作者定，信息不增不减。只管 AI 味，不评内容和个人风格。 |
-| `writing-style-setup` | 👤 | 建写作风格档案，升级或扩展载体，并把档案路径写进当前项目的配置。 |
+| `writing-style-setup` | 👤 | 建写作风格档案，升级或扩展体裁，并把档案路径写进当前项目的配置。 |
 | `writing-style-learn` | 👤 | 把作者的亲笔稿、改稿和原话提炼成规则、类型和范文写进风格档案，整理并校准档案。 |
 | `codex-cover-gen` | 🤖 | 从文章提取封面关键词，按 playbook 定尺寸和布局、按 style 定视觉风格，用 `image_gen` 生成封面。自带公众号封面 playbook 和流体 shader style。 |
 | `wechat-publish` | 👤 | 本地预览 Markdown 文章的公众号排版（含微信暗色模式），上传图片和封面并同步到公众号草稿箱。 |

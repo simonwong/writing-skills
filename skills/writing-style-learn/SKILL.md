@@ -5,7 +5,7 @@ license: MIT
 disable-model-invocation: true
 metadata:
   author: simonwong
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # 写作风格入档与整理
@@ -30,7 +30,7 @@ agent 写的段落、AI 代写后未经作者认可的稿件、别人转述而�
 
 ## 类型文件
 
-类型是一种体裁里结构固定、会反复写的一类文章，如长文的踩坑教程、推文的转推。只有当某类文章与 `default.md`「结构」明显不同、作者确认还会反复写，且已有专属范文或多条该类型专属规则时，才按 archive-format.md「类型文件」一节新建 `genres/<体裁>/<英文短名>.md`，并在 `default.md`「类型」一节加一行 `- [<类型名>](<英文短名>.md)：<适用>`（`index.md` 只列到载体级 `default.md`，不列子类型）。只有一两条单点差异、没有独立结构和范文时，直接写进 `default.md` 并用 `适用：` 限定。
+类型是一种体裁里结构固定、会反复写的一类文章，如长文的踩坑教程、推文的转推。只有当某类文章与 `default.md`「结构」明显不同、作者确认还会反复写，且已有专属范文或多条该类型专属规则时，才按 archive-format.md「类型文件」一节新建 `genres/<体裁>/<英文短名>.md`，并在 `default.md`「类型」一节加一行 `- [<类型名>](<英文短名>.md)：<适用>`（`index.md` 只列到体裁级 `default.md`，不列类型文件）。只有一两条单点差异、没有独立结构和范文时，直接写进 `default.md` 并用 `适用：` 限定。
 
 ## 范文
 
@@ -62,7 +62,7 @@ agent 写的段落、AI 代写后未经作者认可的稿件、别人转述而�
 
 ### 1. 读档案
 
-读项目配置里 `Writing style profile` 或用户消息给出的 index.md，再读它「文件」一节列出的全部载体文件、各 `default.md` 链接的类型文件与范文（若本次只处理单个体裁的小改动，其他体裁的范文可按需再读），以及 candidates.md。找不到 index.md 时请用户先运行 `/writing-style-setup`，到此为止。再读本 skill 的 [archive-format.md](references/archive-format.md)。
+读项目配置里 `Writing style profile` 或用户消息给出的 index.md，再读它「文件」一节列出的全部体裁文件、各 `default.md` 链接的类型文件与范文（若本次只处理单个体裁的小改动，其他体裁的范文可按需再读），以及 candidates.md。找不到 index.md 时请用户先运行 `/writing-style-setup`，到此为止。再读本 skill 的 [archive-format.md](references/archive-format.md)。
 
 完成标准：相关的档案文件、candidates.md 和 archive-format.md 都已读过。
 
@@ -107,7 +107,7 @@ agent 写的段落、AI 代写后未经作者认可的稿件、别人转述而�
 按答复写入档案：
 
 - 规则按 archive-format.md 写进对应文件，原地改写，不留旧说法。
-- 新类型在对应体裁 `default.md`「类型」加链接；新范文在 `default.md` 或类型文件「范文」加链接；`index.md`「文件」一节与档案里的载体 `default.md` 对齐。
+- 新类型在对应体裁 `default.md`「类型」加链接；新范文在 `default.md` 或类型文件「范文」加链接；`index.md`「文件」一节与档案里的体裁 `default.md` 对齐。
 - 已升级入档或确认不收的条目从 candidates.md 删掉；单次观察的条目移入 `## 留观`；未答待议的留在 `## 待整理` 并带 `待问：……`。
 
 用户要求整理，或这次迁移了大批材料时，再把档案整体过一遍：同一意思写在两处的合并，放错文件或节的移走，过薄且无独立结构与范文的类型文件经作者同意后收回 `default.md`，规则和例子、范文说法对不上的列给作者，`## 留观` 整节给作者过目清理过期项。

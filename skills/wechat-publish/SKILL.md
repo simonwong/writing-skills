@@ -5,12 +5,12 @@ license: MIT
 disable-model-invocation: true
 metadata:
   author: simonwong
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # WeChat Publish
 
-把一篇 Markdown 文章转成公众号正文 HTML：本地预览排版，并同步到公众号草稿箱。脚本在 `scripts/`，唯一一套正文样式在 `assets/theme.css`。命令都在 `scripts/` 目录下运行。
+把一篇 Markdown 文章转成公众号正文 HTML：本地预览排版，并同步到公众号草稿箱。脚本在 `scripts/`，唯一一套正文样式在 `assets/theme.css`。命令都在 `scripts/` 目录下运行，所以 `<文章.md>` 一律写绝对路径：用户给的是相对路径时，先按用户的工作目录换算。
 
 ## 准备
 

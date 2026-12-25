@@ -10,6 +10,7 @@
 - `writing-style-learn`：把作者的亲笔稿、改稿和原话写进风格档案，整理和校准档案。
 - `writing-style-setup`：建风格档案，升级或扩展体裁，把档案路径写进项目配置。
 - `wechat-publish`：预览公众号排版，把文章同步到公众号草稿箱。
+- `codex-cover-gen`：从文章提炼封面文案，用 `image_gen` 生成封面。
 
 每个 skill 自包含，只读自己目录下的文件，外加作者的风格档案（见下文）。AI 味特征清单只在 `writing-ai-check/SKILL.md` 一处。
 
@@ -25,7 +26,9 @@
 
 `writing-ai-check` 保持 model-invoked，`agents/openai.yaml` 设 `policy.allow_implicit_invocation: true`，留给编排 skill 按名调用。它的「被其他 skill 调用」一节写的是调用方交来的前提怎么处理。误触发靠 description 收窄：只在用户或调用方明确点名 `writing-ai-check`（如 `/writing-ai-check`、`$writing-ai-check`）时使用。
 
-理由：这些 skill 的触发词（写、改、翻译）在别的任务里也常出现。自动命中后，agent 会把一次顺手的编辑升级成多阶段协作，或改写用户没打算交出去的文字。user-invoked 的 skill 只响应用户在输入框里写的名字，别的 skill 调不到它。
+`codex-cover-gen` 同样保持 model-invoked，用户说“做个封面”“公众号封面”这类话时自动使用。
+
+理由：设为显式调用的 skill，触发词（写、改、翻译）在别的任务里也常出现。自动命中后，agent 会把一次顺手的编辑升级成多阶段协作，或改写用户没打算交出去的文字。user-invoked 的 skill 只响应用户在输入框里写的名字，别的 skill 调不到它。
 
 description 仍要写清触发场景，供用户在 skill 列表里认出它们。
 
